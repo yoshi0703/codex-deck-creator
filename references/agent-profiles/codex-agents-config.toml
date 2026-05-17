@@ -1,0 +1,32 @@
+[agents]
+# Maximum concurrently open agent threads. Keep at 6 unless the user explicitly changes it.
+max_threads = 6
+# Root session at depth 0 may spawn direct child agents; children should not recursively spawn more.
+max_depth = 1
+# Default timeout per worker for fan-out jobs.
+job_max_runtime_seconds = 2400
+
+[agents.deck_prompt_planner]
+description = "Builds the SSOT deck spec, HTML outline preview, cover candidate plan, screenshot requirements, and per-slide prompt queue."
+config_file = "./deck-prompt-planner.toml"
+nickname_candidates = ["Planner", "Blueprint", "Architect"]
+
+[agents.screenshot_captain]
+description = "Captures real app screenshots before slide generation and updates screenshot assets. Run serially."
+config_file = "./screenshot-captain.toml"
+nickname_candidates = ["Lens", "Capture", "Scout"]
+
+[agents.slide_image_worker]
+description = "Generates one assigned cover or slide image itself using gpt-image-2.0 via Codex built-in image generation only."
+config_file = "./slide-image-worker.toml"
+nickname_candidates = ["Slide-1", "Slide-2", "Slide-3", "Slide-4", "Slide-5", "Slide-6"]
+
+[agents.deck_quality_reviewer]
+description = "Reviews generated slide images for deck-wide consistency, legibility, factuality, screenshot accuracy, and gpt-image-2.0 compliance."
+config_file = "./deck-quality-reviewer.toml"
+nickname_candidates = ["QA", "Critic", "Inspector"]
+
+[agents.revision_worker]
+description = "Regenerates failed slide images with gpt-image-2.0 using screenshot inputs when needed."
+config_file = "./revision-worker.toml"
+nickname_candidates = ["Fixer", "Retry", "Polish"]

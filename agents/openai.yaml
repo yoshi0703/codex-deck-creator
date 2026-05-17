@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deck Creator"
+  short_description: "Create rich gpt-image slide decks"
+  default_prompt: "Use $codex-deck-creator to create a polished image-only presentation deck from a topic, URL, screenshots, or an existing PPTX/PDF/Canva export. Generate four cover directions first, then use one gpt-image-2.0 slide worker per final slide."

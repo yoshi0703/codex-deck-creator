@@ -1,0 +1,284 @@
+deck:
+  title: "Example Product Deck"
+  objective: "Help a reader understand the product value, workflow, proof points, and next step from the deck alone."
+  audience:
+    - "potential customers"
+    - "internal stakeholders"
+  design_lock_id: "generic-rich-product-v1"
+  language: "ja"
+
+brand:
+  name: "Example Product"
+  service_definition: "A product or service that solves a concrete user workflow."
+  core_message: "Make the user's important workflow easier, clearer, and faster."
+  palette:
+    primary: "#2563EB"
+    secondary: "#16A34A"
+    accent: "#F59E0B"
+    ink: "#111827"
+    paper: "#FFFDF8"
+
+render:
+  size: "16:9"
+  output: "image-only"
+  style_anchor:
+    slide_id: 1
+  imagegen_invocation: "gpt-image-2.0 via Codex built-in image generation"
+
+mock_ui_policy:
+  allowed: true
+  purpose: "Illustrative UI may contain sample/demo data only when clearly labeled and not framed as real results."
+  labels:
+    - "画面イメージ"
+    - "表示例"
+    - "サンプルデータ"
+
+design_calibration:
+  domain_archetype: "generic product, service, website, app, or workflow"
+  audience: "potential customers and internal stakeholders"
+  tone: "premium, clear, trustworthy, and energetic enough to feel memorable"
+  visual_density: "rich but readable"
+  evidence_strategy: "mix product/page mockups, diagrams, contextual objects, sample UI cards, and screenshot inputs when available"
+  must_include:
+    - "a strong hero object on opening slides"
+    - "supporting cards that explain workflow or value"
+    - "domain-appropriate icons, objects, or page/product visuals"
+  avoid:
+    - "assuming a specific industry, brand color, or SaaS-only visual language"
+    - "unsupported claims, real logos, real customer names, or fake proof"
+    - "sparse text-only cover designs"
+
+visual_richness:
+  target: "canva-polished"
+  density: "rich"
+  min_supporting_visuals_per_slide: 6
+  max_supporting_visuals_per_slide: 10
+  text_safe_density: "large headline, short labels, no generated paragraph blocks"
+
+text_safety:
+  headline_max: 1
+  subhead_max: 1
+  label_max: 5
+  max_chars_per_line: 38
+  max_total_chars: 140
+
+design_genome:
+  source_cover: "02_product_experience"
+  palette_ratio: "dominant light paper, strong ink text, one or two restrained accents from the brand/source"
+  type_scale: "large Japanese headline, compact labels, no tiny paragraph text"
+  card_shape: "clean rounded cards with subtle shadow and consistent radius"
+  icon_style: "domain-appropriate simple icons, not default SaaS-only"
+  screenshot_treatment: "real evidence is integrated through gpt-image-2.0 input/reference when required"
+  background_system: "soft depth, subtle connectors, and contextual scene elements"
+  composition_rules:
+    - "one primary focus per slide"
+    - "supporting modules orbit the primary focus without competing with it"
+
+prompt_kernel: |
+  Create a premium, domain-appropriate Japanese presentation deck. Do not assume a fixed industry, color, or SaaS style.
+  Use the brand palette only as a starting point; adapt to the supplied product, page, screenshots, and audience.
+  Make topic-first slides feel as rich as a polished Canva draft: strong hero object, layered depth, foreground/midground/background, overlapping information cards, icons, connectors, and contextual product/page visuals.
+  Keep real claims grounded in the SSOT. Use sample UI data only inside clearly illustrative UI.
+
+slides:
+  - id: 1
+    title: "Opening"
+    role: "State the product promise and establish the visual system."
+    layout: "Large headline on the left; rich product/story composition on the right; supporting cards orbit the hero object."
+    exact_text:
+      - "Example Product"
+      - "重要な作業を、もっと速く、わかりやすく。"
+      - "資料だけで価値が伝わるプロダクト紹介"
+    visual_brief: "A rich opening slide with a product screen, floating cards, a workflow connector path, and a contextual object or scene."
+    richness_plan:
+      richness_level: rich
+      primary_focus: "brand promise and hero product/workflow scene"
+      min_supporting_visuals: 6
+      max_supporting_visuals: 10
+      hero_visual: "large product screen or webpage mockup shown on a device or browser frame"
+      supporting_visuals:
+        - "floating task card labeled 表示例"
+        - "small chart or timeline card labeled サンプルデータ"
+        - "CTA/access card"
+        - "icon chips for the main workflow steps"
+        - "contextual object or photo-like tile related to the domain"
+        - "dotted connector path showing workflow movement"
+      layers:
+        - "soft brand-tinted background wash"
+        - "large hero product object"
+        - "midground cards and icon chips"
+        - "foreground CTA/access card"
+      motion_paths_or_connectors:
+        - "dotted connector path through the support cards"
+      texture_and_depth:
+        - "subtle shadow, overlap, perspective, and restrained decorative shapes"
+      must_not_compete_with:
+        - "main headline"
+        - "hero product/workflow scene"
+      text_safe_density: "headline, short subhead, and a few short labels only"
+    screenshot:
+      mode: "none"
+
+  - id: 2
+    title: "Problem"
+    role: "Make the audience feel the current workflow pain."
+    layout: "Three pain cards connected to a central stuck workflow diagram."
+    exact_text:
+      - "なぜ、今の作業は進みにくいのか"
+      - "情報が分散する"
+      - "確認に時間がかかる"
+      - "次の行動が見えにくい"
+    visual_brief: "Problem diagnosis slide with cards, fragmented workflow paths, and a clear before-state."
+    richness_plan:
+      richness_level: rich
+      primary_focus: "central broken workflow diagram"
+      min_supporting_visuals: 5
+      max_supporting_visuals: 8
+      hero_visual: "central broken workflow diagram"
+      supporting_visuals:
+        - "three pain-point cards"
+        - "small inbox/table mock"
+        - "warning or delay icon"
+        - "fragmented connector lines"
+        - "muted background document/page tiles"
+      layers:
+        - "background scattered documents or page tiles"
+        - "central workflow diagram"
+        - "foreground pain cards"
+      must_not_compete_with:
+        - "main problem headline"
+      text_safe_density: "three short pain labels only"
+    screenshot:
+      mode: "none"
+
+  - id: 3
+    title: "Solution"
+    role: "Show how the product changes the workflow."
+    layout: "Before-to-after flow with a product screen in the center and generated explanatory cards around it."
+    exact_text:
+      - "必要な情報をひとつに集める"
+      - "判断しやすく整理する"
+      - "次のアクションまでつなげる"
+    visual_brief: "Product-centered workflow slide with dashboard/page mockup and explanatory cards."
+    richness_plan:
+      richness_level: rich
+      primary_focus: "central product/workflow screen"
+      min_supporting_visuals: 5
+      max_supporting_visuals: 9
+      hero_visual: "central dashboard, webpage, document editor, or app screen depending on the real product"
+      supporting_visuals:
+        - "input source card"
+        - "analysis/organize card labeled 表示例"
+        - "recommendation or next-action card labeled サンプルデータ"
+        - "workflow arrows"
+        - "status chips"
+      layers:
+        - "background system map"
+        - "central product screen"
+        - "surrounding explanatory cards"
+      must_not_compete_with:
+        - "solution headline"
+        - "central product screen"
+      text_safe_density: "short action labels, no dense UI paragraphs"
+    screenshot:
+      mode: "none"
+
+  - id: 4
+    title: "Evidence Screen"
+    role: "Show the real or primary product evidence region when available."
+    layout: "Primary evidence region dominates the slide; surrounding cards explain what to look at."
+    exact_text:
+      - "画面を見れば、価値が伝わる"
+      - "実スクショがある場合は画像入力として生成"
+      - "周辺UIは表示例として補足"
+    visual_brief: "Evidence-style slide: use real screenshot input/reference when supplied; otherwise keep the primary region clearly labeled as illustrative UI."
+    richness_plan:
+      richness_level: rich
+      primary_focus: "primary product evidence screenshot region"
+      min_supporting_visuals: 4
+      max_supporting_visuals: 7
+      hero_visual: "primary product evidence screenshot region"
+      supporting_visuals:
+        - "callout card explaining the key evidence"
+        - "sample metric card labeled サンプルデータ"
+        - "legend or annotation card"
+        - "next-action card labeled 表示例"
+      layers:
+        - "background product context"
+        - "large evidence region"
+        - "foreground explanatory cards"
+      must_not_compete_with:
+        - "primary product evidence screenshot region"
+      text_safe_density: "few callout labels only; details belong in manifest"
+    screenshot:
+      mode: "mock_ui_allowed"
+      desired_state: "Public example mode. For real product evidence, switch to partial_screenshot_lock_composite and provide lock_targets with real asset paths."
+      mock_secondary_ui:
+        - "callout cards labeled 表示例"
+        - "sample metric cards labeled サンプルデータ"
+
+  - id: 5
+    title: "Workflow"
+    role: "Explain the adoption or usage flow."
+    layout: "Five-step horizontal or circular workflow with icons and a product state at each key step."
+    exact_text:
+      - "使い始めから成果確認まで"
+      - "1 入力する"
+      - "2 整理する"
+      - "3 確認する"
+      - "4 実行する / 5 振り返る"
+    visual_brief: "Rich workflow diagram with step cards, arrows, small UI states, and contextual icons."
+    richness_plan:
+      richness_level: rich
+      primary_focus: "connected five-step workflow path"
+      min_supporting_visuals: 6
+      max_supporting_visuals: 10
+      hero_visual: "large connected workflow path"
+      supporting_visuals:
+        - "five step cards"
+        - "small UI state thumbnails"
+        - "progress connector arrows"
+        - "status badge"
+        - "automation or helper icon"
+        - "summary card"
+      layers:
+        - "soft background path"
+        - "workflow cards"
+        - "foreground summary object"
+      must_not_compete_with:
+        - "workflow headline"
+      text_safe_density: "step labels only"
+    screenshot:
+      mode: "none"
+
+  - id: 6
+    title: "Next Step"
+    role: "End with a clear action and confidence."
+    layout: "Action card on the left; trust/context cards and product preview on the right."
+    exact_text:
+      - "次にやることは、ひとつだけ。"
+      - "デモ画面で体験する"
+      - "必要な素材を共有する"
+      - "提案内容を確認する"
+    visual_brief: "Closing slide with CTA, product preview, trust/context cards, and a calm final impression."
+    richness_plan:
+      richness_level: rich
+      primary_focus: "next-step action card"
+      min_supporting_visuals: 4
+      max_supporting_visuals: 7
+      hero_visual: "large CTA/access card or product preview"
+      supporting_visuals:
+        - "checklist card"
+        - "small product preview"
+        - "calendar or contact icon"
+        - "trust/context card labeled 表示例"
+      layers:
+        - "background brand wash"
+        - "CTA card"
+        - "supporting trust cards"
+      must_not_compete_with:
+        - "next-step headline"
+        - "CTA card"
+      text_safe_density: "short CTA and checklist labels only"
+    screenshot:
+      mode: "none"
